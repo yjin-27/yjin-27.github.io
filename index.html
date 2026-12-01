@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yucheng Jin · Research</title>
+<meta name="description" content="Yucheng Jin, undergraduate researcher at Northwestern University working on genetic interactions and higher-order epistasis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, exact, academic; lots of air, one accent.
+   IDEA: a well-set lab notebook page, where every project has a small figure in the margin.
+   PICTURE: the genotype cube, 2^3 mutants as a lattice, the object at the centre of her epistasis work.
+   COLOUR and TYPE: white ground, near-black ink, one cobalt accent; Newsreader for titles, IBM Plex Sans for text.
+   LAYOUT: narrow column, figure beside each project, a trajectory chart from bench to model, high school as its own column. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#101215);--ink:light-dark(#16171a,#e9e9ea);--mute:light-dark(#6b6e75,#9a9ea6);
+  --rule:light-dark(#e6e6e8,#26292e);--acc:light-dark(#1d4ed8,#7aa2ff);--soft:light-dark(#f5f6f8,#171a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--acc);text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,20px)}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,56px);line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,34px);line-height:1.1}
+h3{font-size:22px;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;min-height:56px;padding-block:8px}
+nav .me{font-family:Newsreader,Georgia,serif;font-size:19px;margin-right:auto;text-decoration:none}
+nav a.l{font-size:14px;color:var(--mute);text-decoration:none;padding:10px 0}
+nav a.l:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,7vw,88px)}
+.hero .fig{aspect-ratio:1/1;max-width:420px;width:100%;justify-self:center}
+.hero .fig svg{width:100%;height:100%;overflow:visible}
+.role{font-size:17px;color:var(--mute);margin:14px 0 22px}
+.lead{font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px}
+.links a{color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.cap{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+
+/* sections */
+section{padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--rule)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+.sh p{margin:0;color:var(--mute);font-size:15px}
+
+/* trajectory */
+.traj{position:relative;height:300px;margin-top:8px}
+.traj svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* projects */
+.proj{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(18px,4vw,44px);padding-block:30px;border-top:1px solid var(--rule)}
+.proj:first-of-type{border-top:0;padding-top:4px}
+.glyph{width:150px;height:110px;color:var(--ink)}
+.glyph svg{width:100%;height:100%;overflow:visible}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin:6px 0 14px}
+.meta b{font-weight:500;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.out{font-size:14px;color:var(--mute);margin-top:12px}
+.docs{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}
+.docs a{color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent);padding:6px 0 1px}
+.docs a:hover{border-bottom-color:currentColor}
+.out i{font-style:normal;color:var(--ink)}
+
+/* talks */
+ol.talks{list-style:none;margin:0;padding:0}
+.talks li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--rule)}
+.talks li:first-child{border-top:0}
+.yr{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px;white-space:nowrap}
+.talks .t{font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.35}
+.talks .v{font-size:14px;color:var(--mute)}
+
+/* high school */
+.hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--soft);border-radius:10px;padding:22px 22px 20px;display:flex;flex-direction:column}
+.card h3{font-size:20px;margin-bottom:8px}
+.card .meta{margin:0 0 12px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:6px}
+.card .pub{margin-top:auto;padding-top:12px;font-size:14px;color:var(--mute)}
+
+/* beyond */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.two h3{font-size:19px;margin-bottom:6px}
+.two p{font-size:15px}
+
+footer{border-top:1px solid var(--rule);padding-block:36px 56px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:860px){.hs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero .fig{max-width:300px}
+  .proj{grid-template-columns:minmax(0,1fr);gap:10px}
+  .glyph{width:120px;height:88px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .traj{height:340px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a class="me" href="#top">Yucheng Jin</a>
+  <a class="l" href="#research">Research</a>
+  <a class="l" href="#talks">Presentations</a>
+  <a class="l" href="#high-school">High School</a>
+  <a class="l" href="#contact">Contact</a>
+  <a class="l" href="files/Yucheng_Jin_CV.pdf" target="_blank" rel="noopener">CV</a>
+</div></nav>
+
+<header id="top" class="wrap hero">
+  <div>
+    <h1>Yucheng Jin</h1>
+    <p class="role">Mathematics and Biological Sciences, minor in Artificial Intelligence<br>Northwestern University, Class of 2027</p>
+    <p class="lead">I study genetic interactions. When mutations combine, their joint effect on fitness often departs from what each would do alone. I build mathematical frameworks that define these interactions consistently across orders and test them on genome-scale perturbation screens in yeast.</p>
+    <p class="lead">I came to this question from the bench. Experiments in yeast and human cells taught me to trust careful measurement, and statistics gave me a way into questions too large to test one strain at a time.</p>
+    <div class="links">
+      <a href="#research">Research</a>
+      <a href="files/Yucheng_Jin_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a href="mailto:yuchengjin2027@u.northwestern.edu">Email</a>
+    </div>
+  </div>
+  <div>
+    <div class="fig" role="img" aria-label="A cube whose eight corners are the genotypes of three genes, from wild type to the triple mutant">
+      <svg id="cube" viewBox="0 0 400 400"></svg>
+    </div>
+    <p class="cap">Three genes, eight genotypes. Each face holds a pairwise interaction; the whole cube holds the three-way term.</p>
+  </div>
+</header>
+
+<section id="interests"><div class="wrap">
+  <div class="sh"><h2>From bench to model</h2><p>Each project, placed by year and by its balance of experiment and theory</p></div>
+  <div class="traj" id="traj" role="img" aria-label="Chart of research projects from 2020 to 2026, moving from experimental work toward mathematical modeling"><svg></svg></div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <div class="sh"><h2>Research</h2><p>Undergraduate, 2024 to present</p></div>
+
+  <article class="proj">
+    <div class="glyph" aria-hidden="true"><svg viewBox="0 0 150 110">
+      <polygon points="75,14 22,96 128,96" fill="var(--acc)" fill-opacity=".09" stroke="none"/>
+      <line x1="75" y1="14" x2="22" y2="96" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="75" y1="14" x2="128" y2="96" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="22" y1="96" x2="128" y2="96" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="75" cy="68" r="5" fill="var(--acc)"/>
+      <g stroke="var(--acc)" stroke-width="1" stroke-dasharray="2 3"><line x1="75" y1="68" x2="75" y2="14"/><line x1="75" y1="68" x2="22" y2="96"/><line x1="75" y1="68" x2="128" y2="96"/></g>
+      <g fill="var(--bg)" stroke="currentColor" stroke-width="1.4"><circle cx="75" cy="14" r="8"/><circle cx="22" cy="96" r="8"/><circle cx="128" cy="96" r="8"/></g>
+    </svg></div>
+    <div>
+      <h3>A consistent framework for higher-order epistasis</h3>
+      <div class="meta"><b>Kovács Lab, Northwestern University</b><span>Jan 2025 – Present</span><span>with Enes Haxhimali and Prof. István Kovács</span></div>
+      <p>Genetic interactions are measured as departures from a baseline of independent mutation effects. I found that conventional scores let lower-order effects spill into higher-order ones, so an apparent three-gene interaction can come from pairwise effects alone. I helped develop a recursive framework in which each higher-order term describes the change in lower-order interactions across genetic backgrounds, a structure that connects epistasis scoring to Möbius inversion and interaction information.</p>
+      <p>I test the framework on yeast screens spanning about 23 million double mutants and 196,000 triple mutants. I compare fitness transformations by their residuals and reproducibility, and I check whether inferred interactions recover shared gene function and protein complexes. My current work uses network-based Wiener filtering to impute interactions that were never measured. A first-author manuscript is in preparation.</p>
+      <div class="tags"><span>Ising model</span><span>Information theory</span><span>Wiener filtering</span><span>S. cerevisiae SGA</span><span>Python</span></div>
+      <p class="out">Presented at <i>CSHL Biological Data Science 2026</i>, <i>NITMB</i>, <i>CAURS 2026</i>; abstract submitted to <i>NetSci 2027</i></p>
+      <div class="docs"><a href="files/Poster_CSHL_BDS_2026.pdf" target="_blank" rel="noopener">Poster, CSHL 2026</a><a href="files/Poster_NITMB_2026.pdf" target="_blank" rel="noopener">Poster, NITMB 2026</a><a href="files/Poster_CAURS_2026.pdf" target="_blank" rel="noopener">Poster, CAURS 2026</a><a href="files/Slides_NITMB_Open_House_2026.pdf" target="_blank" rel="noopener">Slides, NITMB Open House</a><a href="files/Abstract_Higher_Order_Epistasis_2027.pdf" target="_blank" rel="noopener">Abstract, 2027</a></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="glyph" aria-hidden="true"><svg viewBox="0 0 150 110">
+      <g id="hmmbars"></g>
+      <line x1="0" y1="78" x2="150" y2="78" stroke="currentColor" stroke-width="1"/>
+      <g id="hmmstates"></g>
+    </svg></div>
+    <div>
+      <h3>Chromatin states from histone ChIP-seq</h3>
+      <div class="meta"><b>Amaral Lab, Northwestern University</b><span>Apr 2026 – Present</span><span>with Prof. Luís Amaral</span></div>
+      <p>Peak callers judge histone signal against a local background, which can split broad domains of enrichment into fragments. I am building a Gaussian hidden Markov model that segments K562 H3K4me3 coverage into latent signal states. The model accounts for dependence between neighboring genomic bins and keeps continuous variation in signal intensity. I validate state recovery on synthetic data with a known three-state structure and test whether states are redundant by comparing their emission parameters.</p>
+      <div class="tags"><span>Hidden Markov models</span><span>ChIP-seq</span><span>Epigenomics</span></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="glyph" aria-hidden="true"><svg viewBox="0 0 150 110">
+      <g fill="none" stroke="var(--acc)" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 3"><circle cx="75" cy="55" r="20"/><circle cx="75" cy="55" r="36"/><circle cx="75" cy="55" r="52"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+        <path d="M75 55 L110 40 L132 22 M110 40 L134 48 M118 36 L124 14"/>
+        <path d="M75 55 L40 34 L22 12 M40 34 L16 40"/>
+        <path d="M75 55 L58 90 L46 104 M58 90 L72 106"/>
+        <path d="M75 55 L104 84 L128 96 M104 84 L110 104"/>
+      </g>
+      <circle cx="75" cy="55" r="7" fill="currentColor"/>
+    </svg></div>
+    <div>
+      <h3>DNA damage as a driver of osteoarthritis joint pain</h3>
+      <div class="meta"><b>Laboratory of Molecular Neuro-Oncology, Rockefeller University</b><span>Jun – Aug 2025</span><span>with Dr. Dana Orange and Prof. Robert Darnell</span></div>
+      <p>Bulk RNA-seq tied painful joints to weaker DNA repair signatures and stronger neurogenesis signatures, and single-cell data across seven synovial populations pointed us to fibroblasts. I established an in vitro model of DNA damage and recovery in patient-derived synovial fibroblasts, tracking γH2AX foci, viability and proliferation. Medium conditioned by recovered fibroblasts increased the branching of mouse dorsal root ganglion neurons in Sholl analysis, while calcium imaging showed little change in firing. I also wrote four ImageJ macros and two Python pipelines that cut image analysis time three to fivefold.</p>
+      <div class="tags"><span>scRNA-seq</span><span>Primary cell culture</span><span>Calcium imaging</span><span>ImageJ</span></div>
+      <p class="out">Poster at <i>Rockefeller Summer Research Fair</i> and <i>NYC Summer Research Consortium</i>, 2025</p>
+      <div class="docs"><a href="files/Poster_Rockefeller_2025.pdf" target="_blank" rel="noopener">Poster</a><a href="files/Abstract_Osteoarthritis_DNA_Damage_2025.pdf" target="_blank" rel="noopener">Abstract</a></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="glyph" aria-hidden="true"><svg viewBox="0 0 150 110">
+      <rect x="6" y="46" width="138" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <rect x="62" y="46" width="52" height="18" fill="currentColor" fill-opacity=".14"/>
+      <rect x="114" y="46" width="30" height="18" rx="3" fill="var(--acc)" fill-opacity=".2"/>
+      <line x1="114" y1="34" x2="114" y2="78" stroke="var(--acc)" stroke-width="1.6"/>
+      <path d="M108 30 L114 36 L120 30" fill="none" stroke="var(--acc)" stroke-width="1.6"/>
+      <text x="88" y="86" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7" font-family="IBM Plex Sans,sans-serif">ligase</text>
+      <text x="129" y="86" text-anchor="middle" font-size="11" fill="var(--acc)" font-family="IBM Plex Sans,sans-serif">C</text>
+      <text x="10" y="38" font-size="11" fill="currentColor" opacity=".7" font-family="IBM Plex Sans,sans-serif">Mms21</text>
+    </svg></div>
+    <div>
+      <h3>The Mms21 C terminus in DNA damage repair</h3>
+      <div class="meta"><b>Thu Lab, Colby College</b><span>Jan – Aug 2024</span><span>with Prof. Yee Mon Thu</span></div>
+      <p>A disease-associated truncation of the SUMO ligase Mms21 removes its short C terminus but keeps the catalytic domain. I built and PCR-validated haploid and diploid yeast strains carrying the truncation and a ligase-deficient allele, then tested their growth under replication stress. Truncated Mms21 failed to rescue a ligase-deficient strain. I also found that cultures often restored the wild-type gene through recombination, which explained puzzling growth phenotypes and pointed to strong selection against the truncation.</p>
+      <div class="tags"><span>Yeast genetics</span><span>Cloning</span><span>Spot assays</span></div>
+      <p class="out">Maine INBRE summer researcher; poster at <i>Colby Undergraduate Summer Research Retreat</i>, 2024</p>
+      <div class="docs"><a href="files/Poster_Colby_CUSRR_2024.pdf" target="_blank" rel="noopener">Poster</a><a href="files/Abstract_Mms21_C_Terminus_2024.pdf" target="_blank" rel="noopener">Abstract</a></div>
+    </div>
+  </article>
+</div></section>
+
+<section id="talks"><div class="wrap">
+  <div class="sh"><h2>Presentations</h2><p>First author</p></div>
+  <ol class="talks" id="talklist"></ol>
+</div></section>
+
+<section id="high-school"><div class="wrap">
+  <div class="sh"><h2>High School</h2><p>Where I first fell for research, 2020 to 2022</p></div>
+  <div class="hs">
+    <div class="card">
+      <h3>Hangry, Horny, &amp; Hanging Around: the impact of social members on Drosophila behavior</h3>
+      <div class="meta"><span>Rockefeller University, Summer Science Research Program</span><span>Jun – Aug 2022</span></div>
+      <ul>
+        <li>Investigated the effect of group size and the 5-HT1A serotonin pathway on wall-following and courtship behavior in <i>D. melanogaster</i></li>
+        <li>Wrote the research poster and paper, which became my IB Biology Extended Essay</li>
+      </ul>
+      <p class="pub">Presented at the Rockefeller University undergraduate research fair</p>
+    </div>
+    <div class="card">
+      <h3>Fingernails as a biomarker for phthalate exposure</h3>
+      <div class="meta"><span>Nanjing Normal University, with Dr. Li</span><span>Mar – May 2021</span></div>
+      <ul>
+        <li>Studied the correlation between phthalate concentration in nails and total human exposure across 50 participants</li>
+        <li>Assisted with collecting nail samples and analyzing contamination</li>
+      </ul>
+      <p class="pub">Second author, “A Pilot Study: Nails as a Non-invasive Biomarker of Human Exposure to Phthalate Esters,” <i>Bulletin of Environmental Contamination and Toxicology</i></p>
+    </div>
+    <div class="card">
+      <h3>Release of antimony into PET-bottled drinks</h3>
+      <div class="meta"><span>Dr. Cui’s lab, Nanjing University</span><span>Jun – Nov 2020</span></div>
+      <ul>
+        <li>Measured antimony release from PET bottles at high temperature with ICP-MS and analyzed the effects of pH, carbohydrate content and temperature</li>
+        <li>Tested the bioavailability of antimony in mouse liver in vivo</li>
+        <li>Surveyed beverage habits of 300 local teens to assess health risk</li>
+      </ul>
+      <p class="pub">Honorable Mention, S.-T. Yau High School Science Award (Chemistry), top 10 of 1,200 globally</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="beyond"><div class="wrap">
+  <div class="sh"><h2>Beyond the bench</h2></div>
+  <div class="two">
+    <div><h3>Research mentor, Kovács Lab</h3><p class="mute">Summer 2026. I mentored a high school student through a computational study of protein epistasis in SARS-CoV-2 binding data, which ended in her lab meeting presentation.</p></div>
+    <div><h3>Chicago Area Undergraduate Research Symposium</h3><p class="mute">Inter-School Board member for CAURS 2027, on the Oral Presentations and Research Journal committee.</p></div>
+    <div><h3>Mentor for transfer applicants</h3><p class="mute">Since 2024 I have guided first-year international students through college transfer, several of them pro bono for first-generation and low-income students.</p></div>
+    <div><h3>Honors</h3><p class="mute">Award for Excellence in Mathematics by a First-Year Student, Northwestern (2025). Summer research grants from Northwestern in 2025 and 2026.</p></div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <span>Yucheng Jin · <a href="mailto:yuchengjin2027@u.northwestern.edu">yuchengjin2027@u.northwestern.edu</a></span>
+  <span><a href="files/Yucheng_Jin_CV.pdf" target="_blank" rel="noopener">CV</a> · Evanston, Illinois · Updated November 2026</span>
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* hero cube: corners are genotypes of genes a, b, c */
+const cube=document.getElementById('cube');
+const P={'∅':[120,300],'a':[280,300],'b':[120,140],'c':[190,250],'ab':[280,140],'ac':[350,250],'bc':[190,90],'abc':[350,90]};
+const E=[['∅','a'],['∅','b'],['∅','c'],['a','ab'],['a','ac'],['b','ab'],['b','bc'],['c','ac'],['c','bc'],['ab','abc'],['ac','abc'],['bc','abc']];
+const face=['∅','a','ab','b'].map(k=>P[k].join(',')).join(' ');
+let h=`<polygon points="${face}" fill="var(--acc)" fill-opacity=".07"/>`;
+h+=E.map(([u,v])=>{const hi=['∅','a','b','ab'].includes(u)&&['a','b','ab'].includes(v);const back=u==='c'||v==='c';
+  return `<line x1="${P[u][0]}" y1="${P[u][1]}" x2="${P[v][0]}" y2="${P[v][1]}" stroke="${hi?'var(--acc)':'currentColor'}" stroke-width="${hi?1.8:1.2}" ${back?'stroke-dasharray="3 4" opacity=".55"':''}/>`}).join('');
+h+=Object.entries(P).map(([k,[x,y]])=>{const n=k==='∅'?0:k.length;const r=n===3?15:13;
+  const dx=x>=300?1:x<=130?-1:0;const lx=dx?x+dx*26:x;const ly=dx?y+5:y+(y>200?34:-24);
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${n===3?'var(--acc)':'var(--bg)'}" stroke="${n===3?'var(--acc)':'currentColor'}" stroke-width="1.5"/>
+  <text x="${lx}" y="${ly}" text-anchor="${dx>0?'start':dx<0?'end':'middle'}" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="20" fill="currentColor">${k==='∅'?'wt':k}</text>`}).join('');
+cube.style.color='var(--ink)';cube.innerHTML=h;
+
+/* HMM glyph */
+const bars=[3,4,3,5,4,12,18,22,20,24,19,21,9,4,3,4,3,10,15,13,5,3,4,3];
+const bw=150/bars.length;
+document.getElementById('hmmbars').innerHTML=bars.map((v,i)=>`<rect x="${i*bw+1}" y="${74-v*2.4}" width="${bw-2}" height="${v*2.4}" fill="currentColor" opacity=".55"/>`).join('');
+const st=bars.map(v=>v>16?2:v>8?1:0);
+document.getElementById('hmmstates').innerHTML=st.map((s,i)=>`<rect x="${i*bw}" y="86" width="${bw}" height="12" fill="var(--acc)" opacity="${[.12,.45,.9][s]}"/>`).join('');
+
+/* presentations */
+const talks=[
+ [2027,'A Consistent Framework for Higher-Order Interactions in Genetic Networks','International School and Conference on Network Science · abstract submitted'],
+ [2026,'Consistent Modeling of Genetic Interactions in Large-Scale Perturbation Screens','Cold Spring Harbor Laboratory, Biological Data Science · poster'],
+ [2026,'A Consistent Framework for Modeling Genetic Interactions Across Orders','Statistical Learning and Data Science · poster'],
+ [2026,'Defining Genetic Interactions: From Pairwise to Higher-Order','NITMB Open House · talk'],
+ [2026,'Defining Genetic Interactions: A Statistical Framework from Pairwise to Higher-Order Epistasis','NITMB Site Visit · poster'],
+ [2026,'A Statistical Physics Framework for High-Order Genetic Epistasis','Chicago Area Undergraduate Research Symposium · poster'],
+ [2026,'Periodic Inhomogeneous Linear Equations and Forced Oscillations','Northwestern Directed Reading Program · talk'],
+ [2025,'The Role of DNA Damage in Osteoarthritis Joint Pain','Rockefeller Summer Research Fair and NYC Summer Research Consortium · poster'],
+ [2024,'The Roles of Mms21 C-terminus in Ligase Activity in S. cerevisiae','Colby Undergraduate Summer Research Retreat · poster'],
+ [2022,'5-HT1A Serotonin Pathway Alters Drosophila Wall-Following Behavior','Rockefeller Summer Research Fair · poster']];
+document.getElementById('talklist').innerHTML=talks.map(([y,t,v])=>`<li><span class="yr">${y}</span><div><div class="t">${esc(t)}</div><div class="v">${esc(v)}</div></div></li>`).join('');
+
+/* trajectory chart: x = time, y = experiment (0) to model (1) */
+const proj=[
+ {s:2020.45,e:2020.9,y:.06,n:'Antimony in PET bottles',k:'Antimony',w:'Nanjing University',hs:1},
+ {s:2021.2,e:2021.4,y:.34,n:'Phthalates in nails',k:'Phthalates',w:'Nanjing Normal Univ.',hs:1},
+ {s:2022.45,e:2022.65,y:.08,n:'Drosophila behavior',k:'Drosophila',w:'Rockefeller SSRP',hs:1},
+ {s:2024.0,e:2024.65,y:.24,n:'Mms21 C terminus',k:'Mms21',w:'Colby College'},
+ {s:2025.45,e:2025.65,y:.5,n:'Osteoarthritis pain',k:'OA pain',w:'Rockefeller'},
+ {s:2025.0,e:2026.92,y:.92,n:'Higher-order epistasis',k:'Epistasis',w:'Northwestern'},
+ {s:2026.25,e:2026.92,y:.7,n:'Chromatin HMM',k:'Chromatin HMM',w:'Northwestern'}];
+const box=document.getElementById('traj'),svg=box.querySelector('svg');
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight,narrow=W<560;
+  const L=narrow?8:84,R=narrow?8:16,T=26,B=34;
+  const x0=2020,x1=2027.1;
+  const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v*(H-T-B);
+  let g='';
+  if(!narrow){
+    g+=`<text x="0" y="${Y(.95)+4}" font-size="13" fill="var(--mute)">Modeling</text>`;
+    g+=`<text x="0" y="${Y(.05)+4}" font-size="13" fill="var(--mute)">Experiment</text>`;
+  }
+  g+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="var(--rule)"/>`;
+  for(let yr=2020;yr<=2027;yr++){
+    if(narrow&&yr%2)continue;
+    g+=`<line x1="${X(yr)}" y1="${T-8}" x2="${X(yr)}" y2="${H-B}" stroke="var(--rule)" stroke-dasharray="${yr===2023?'0':'2 4'}"/>`;
+    g+=`<text x="${X(yr)}" y="${H-B+20}" text-anchor="middle" font-size="13" fill="var(--mute)">${yr}</text>`;
+  }
+  const hsEnd=X(2023.5);
+  g+=`<rect x="${L}" y="${T-8}" width="${hsEnd-L}" height="${H-B-T+8}" fill="var(--soft)"/>`;
+  g+=`<text x="${(L+hsEnd)/2}" y="${T+6}" text-anchor="middle" font-size="12" fill="var(--mute)">High school</text>`;
+  const pts=proj.map(p=>[X((p.s+p.e)/2),Y(p.y)]).sort((a,b)=>a[0]-b[0]);
+  g+=`<path d="M${pts.map(p=>p.join(',')).join(' L')}" fill="none" stroke="var(--acc)" stroke-opacity=".25" stroke-width="1.2"/>`;
+  g+=proj.map(p=>{
+    const a=X(p.s),b=Math.max(X(p.e),a+8),y=Y(p.y);
+    const right=W-R-b>(narrow?120:160);const tx=right?b+10:a-10;
+    return `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${p.hs?'var(--mute)':'var(--acc)'}" stroke-width="6" stroke-linecap="round"/>
+    <text x="${tx}" y="${narrow?y+4:y-2}" text-anchor="${right?'start':'end'}" font-size="${narrow?12:14}" font-family="Newsreader,Georgia,serif" fill="var(--ink)">${esc(narrow?p.k:p.n)}</text>
+    ${narrow?'':`<text x="${tx}" y="${y+13}" text-anchor="${right?'start':'end'}" font-size="12" fill="var(--mute)">${esc(p.w)}</text>`}`}).join('');
+  svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);draw();
+}
+</script>
+</body>
+</html>
