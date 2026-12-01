@@ -59,6 +59,12 @@ section{padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--rule)}
 /* trajectory */
 .traj{position:relative;height:300px;margin-top:8px}
 .traj svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tog{font:inherit;font-size:14px;color:var(--acc);background:none;border:1px solid var(--rule);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:14px}
+.tog:hover{border-color:var(--acc)}
+.tog:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tog .chev{display:inline-block;transition:transform .2s}
+.tog[aria-expanded=true] .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.tog .chev{transition:none}}
 
 /* projects */
 .proj{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(18px,4vw,44px);padding-block:30px;border-top:1px solid var(--rule)}
@@ -144,7 +150,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section id="interests"><div class="wrap">
   <div class="sh"><h2>From bench to model</h2><p>Each project, placed by year and by its balance of experiment and theory</p></div>
-  <div class="traj" id="traj" role="img" aria-label="Chart of research projects from 2020 to 2026, moving from experimental work toward mathematical modeling"><svg></svg></div>
+  <div class="traj" id="traj" role="img" aria-label="Chart of research projects by year, moving from experimental work toward mathematical modeling"><svg></svg></div>
+  <button class="tog" id="hsTog" type="button" aria-expanded="false" aria-controls="traj"><span id="hsTxt">Show high school research, 2020 to 2022</span><span class="chev" aria-hidden="true">⌄</span></button>
 </div></section>
 
 <section id="research"><div class="wrap">
@@ -332,10 +339,12 @@ const proj=[
  {s:2025.0,e:2026.92,y:.92,n:'Higher-order epistasis',k:'Epistasis',w:'Northwestern'},
  {s:2026.25,e:2026.92,y:.7,n:'Chromatin HMM',k:'Chromatin HMM',w:'Northwestern'}];
 const box=document.getElementById('traj'),svg=box.querySelector('svg');
+let showHS=false;
 const draw=()=>{
   const W=box.clientWidth,H=box.clientHeight,narrow=W<560;
   const L=narrow?8:84,R=narrow?8:16,T=26,B=34;
-  const x0=2020,x1=2027.1;
+  const x0=showHS?2020:2023.75,x1=2027.1;
+  const list=proj.filter(p=>showHS||!p.hs);
   const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v*(H-T-B);
   let g='';
   if(!narrow){
@@ -343,17 +352,17 @@ const draw=()=>{
     g+=`<text x="0" y="${Y(.05)+4}" font-size="13" fill="var(--mute)">Experiment</text>`;
   }
   g+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="var(--rule)"/>`;
-  for(let yr=2020;yr<=2027;yr++){
-    if(narrow&&yr%2)continue;
-    g+=`<line x1="${X(yr)}" y1="${T-8}" x2="${X(yr)}" y2="${H-B}" stroke="var(--rule)" stroke-dasharray="${yr===2023?'0':'2 4'}"/>`;
+  for(let yr=Math.ceil(x0);yr<=2027;yr++){
+    if(showHS&&narrow&&yr%2)continue;
+    g+=`<line x1="${X(yr)}" y1="${T-8}" x2="${X(yr)}" y2="${H-B}" stroke="var(--rule)" stroke-dasharray="${showHS&&yr===2023?'0':'2 4'}"/>`;
     g+=`<text x="${X(yr)}" y="${H-B+20}" text-anchor="middle" font-size="13" fill="var(--mute)">${yr}</text>`;
   }
-  const hsEnd=X(2023.5);
+  if(showHS){const hsEnd=X(2023.5);
   g+=`<rect x="${L}" y="${T-8}" width="${hsEnd-L}" height="${H-B-T+8}" fill="var(--soft)"/>`;
-  g+=`<text x="${(L+hsEnd)/2}" y="${T+6}" text-anchor="middle" font-size="12" fill="var(--mute)">High school</text>`;
-  const pts=proj.map(p=>[X((p.s+p.e)/2),Y(p.y)]).sort((a,b)=>a[0]-b[0]);
+  g+=`<text x="${(L+hsEnd)/2}" y="${T+6}" text-anchor="middle" font-size="12" fill="var(--mute)">High school</text>`;}
+  const pts=list.map(p=>[X((p.s+p.e)/2),Y(p.y)]).sort((a,b)=>a[0]-b[0]);
   g+=`<path d="M${pts.map(p=>p.join(',')).join(' L')}" fill="none" stroke="var(--acc)" stroke-opacity=".25" stroke-width="1.2"/>`;
-  g+=proj.map(p=>{
+  g+=list.map(p=>{
     const a=X(p.s),b=Math.max(X(p.e),a+8),y=Y(p.y);
     const right=W-R-b>(narrow?120:160);const tx=right?b+10:a-10;
     return `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${p.hs?'var(--mute)':'var(--acc)'}" stroke-width="6" stroke-linecap="round"/>
@@ -361,6 +370,8 @@ const draw=()=>{
     ${narrow?'':`<text x="${tx}" y="${y+13}" text-anchor="${right?'start':'end'}" font-size="12" fill="var(--mute)">${esc(p.w)}</text>`}`}).join('');
   svg.innerHTML=g;
 };
+const tog=document.getElementById('hsTog'),txt=document.getElementById('hsTxt');
+tog.addEventListener('click',()=>{showHS=!showHS;tog.setAttribute('aria-expanded',showHS);txt.textContent=showHS?'Hide high school research':'Show high school research, 2020 to 2022';draw();});
 const ro=new ResizeObserver(draw);ro.observe(box);draw();
 }
 </script>
